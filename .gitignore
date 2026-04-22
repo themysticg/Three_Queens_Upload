@@ -1,0 +1,10 @@
+# Credentials — never commit these
+config.php
+
+# User uploads — keep out of git
+uploads/*
+!uploads/.htaccess
+
+# OS junk
+.DS_Store
+Thumbs.db
