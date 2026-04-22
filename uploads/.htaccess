@@ -1,0 +1,23 @@
+# Stop any server-side execution in the uploads folder.
+# Even if something sneaks past upload validation, it cannot run here.
+
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .phar .phps
+RemoveType    .php .phtml .php3 .php4 .php5 .php7 .phar .phps
+
+<FilesMatch "\.(php|phtml|phar|phps|cgi|pl|py|asp|aspx|jsp|sh|bat|exe|htaccess)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Content-Disposition "inline"
+</IfModule>
+
+Options -Indexes -ExecCGI

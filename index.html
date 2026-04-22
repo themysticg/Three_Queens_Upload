@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Three Queens - Image Uploader</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Three Queens <span>Image Uploader</span></h1>
+    <p class="sub">Drop files below to upload. You'll get a public URL for each one.</p>
+  </header>
+
+  <section id="drop" class="drop" tabindex="0" aria-label="Upload drop zone">
+    <div class="drop-inner">
+      <svg viewBox="0 0 24 24" width="42" height="42" aria-hidden="true"><path fill="currentColor" d="M12 3l4 4h-3v6h-2V7H8l4-4zm-7 14h14v2H5v-2z"/></svg>
+      <p><strong>Drag &amp; drop files here</strong> or <button type="button" id="browse" class="linklike">click to select</button></p>
+      <p class="hint">PNG &middot; WEBP &middot; GIF &middot; WEBM &middot; max 2 MB each</p>
+      <input type="file" id="file" multiple accept=".png,.webp,.gif,.webm,image/png,image/webp,image/gif,video/webm" hidden>
+    </div>
+  </section>
+
+  <ul id="results" class="results" aria-live="polite"></ul>
+
+  <footer>
+    <p>&copy; Three Queens &mdash; files are served from <code>/upload/uploads/</code></p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

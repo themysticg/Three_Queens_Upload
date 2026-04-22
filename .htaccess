@@ -1,0 +1,11 @@
+# Enforce the 2 MB per-file cap at the PHP layer regardless of php.ini defaults.
+php_value upload_max_filesize 2M
+php_value post_max_size       4M
+php_value max_file_uploads    20
+
+Options -Indexes
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "no-referrer"
+</IfModule>
